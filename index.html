@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFolio — Seu Catálogo de Cinema</title>
+    <meta name="description" content="CineFolio - Descubra, avalie e compartilhe seus filmes favoritos. Explore milhares de filmes, leia avaliações e crie sua lista pessoal.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230f0e0b' stroke='%23d4a574' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='15' fill='%23d4a574'/%3E%3Ccircle cx='50' cy='25' r='6' fill='%23d4a574'/%3E%3Ccircle cx='50' cy='75' r='6' fill='%23d4a574'/%3E%3Ccircle cx='25' cy='50' r='6' fill='%23d4a574'/%3E%3Ccircle cx='75' cy='50' r='6' fill='%23d4a574'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ===== HEADER / NAVIGATION ===== -->
+    <header class="site-header" id="site-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <!-- Logo -->
+<a href="#hero" class="logo">
+    <i class="fa-solid fa-film"></i>
+    CineFolio
+</a>
+            
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#em-cartaz" class="nav-link active">Em Cartaz</a></li>
+                    <li><a href="#em-breve" class="nav-link">Em Breve</a></li>
+                    <li><a href="#populares" class="nav-link">Populares</a></li>
+                    <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+                </ul>
+
+                <!-- Right Side -->
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="Buscar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <a href="#" class="login-btn">Entrar</a>
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Fechar menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <ul class="mobile-nav-links">
+                <li><a href="#em-cartaz" class="mobile-nav-link">Em Cartaz</a></li>
+                <li><a href="#em-breve" class="mobile-nav-link">Em Breve</a></li>
+                <li><a href="#populares" class="mobile-nav-link">Populares</a></li>
+                <li><a href="#avaliacoes" class="mobile-nav-link">Avaliações</a></li>
+                <li><a href="#generos" class="mobile-nav-link">Gêneros</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-content">
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-grain"></div>
+            <div class="hero-content">
+                <p class="hero-suptitle" data-animate>SEU CATÁLOGO DE CINEMA</p>
+                <h1 class="hero-title" data-animate>Descubra, avalie e compartilhe seus filmes favoritos</h1>
+                <p class="hero-subtitle" data-animate>Explore milhares de filmes, leia avaliações da comunidade e crie sua própria lista de favoritos.</p>
+                
+                <div class="hero-search" data-animate>
+                    <form class="search-form" onsubmit="event.preventDefault();">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="search" placeholder="Buscar filmes, gêneros, diretores..." aria-label="Buscar filmes">
+                        <button type="submit" class="search-submit">Buscar</button>
+                    </form>
+                </div>
+
+                <div class="hero-quick-actions" data-animate>
+                    <a href="#em-cartaz" class="quick-btn">Em Cartaz</a>
+                    <a href="#populares" class="quick-btn">Populares</a>
+                    <a href="#" class="quick-btn"><i class="fa-regular fa-bookmark"></i> Minha Lista</a>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ===== EM CARTAZ (Now Playing) ===== -->
+        <section class="section movies-section" id="em-cartaz">
+            <div class="container">
+                <div class="section-header" data-animate>
+                    <h2 class="section-title">Em Cartaz</h2>
+                    <a href="#" class="see-all">Ver Todos <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="movies-grid">
+                    <article class="movie-card" data-animate style="--index: 0;">
+                        <div class="card-poster">
+                            <img src="assets/dune2.jpg" alt="Pôster do filme Duna: Parte Dois" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.5</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Duna: Parte Dois</h3>
+                            <div class="card-meta">
+                                <span>2024</span>
+                                <span class="meta-dot"></span>
+                                <span>Ficção Científica</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 1;">
+                        <div class="card-poster">
+                            <img src="assets/oppenheimer.jpg" alt="Pôster do filme Oppenheimer" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.7</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Oppenheimer</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Drama</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 2;">
+                        <div class="card-poster">
+                            <img src="assets/poor-things.jpg" alt="Pôster do filme Pobres Criaturas" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.3</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Pobres Criaturas</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Comédia</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 3;">
+                        <div class="card-poster">
+                            <img src="assets/killers-moon.jpg" alt="Pôster do filme Assassino da Lua das Flores" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.1</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Assassino da Lua das Flores</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Crime</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 4;">
+                        <div class="card-poster">
+                            <img src="assets/napoleon.jpg" alt="Pôster do filme Napoleon" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 3.8</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Napoleon</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Ação</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 5;">
+                        <div class="card-poster">
+                            <img src="assets/boy-heron.jpg" alt="Pôster do filme O Menino e a Garça" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.2</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">O Menino e a Garça</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Animação</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 6;">
+                        <div class="card-poster">
+                            <img src="assets/maestro.jpg" alt="Pôster do filme Maestro" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.0</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Maestro</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Drama</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="movie-card" data-animate style="--index: 7;">
+                        <div class="card-poster">
+                            <img src="assets/spider-verse.jpg" alt="Pôster do filme Homem-Aranha: Através do Aranhaverso" loading="lazy">
+                            <div class="card-overlay">
+                                <button class="play-btn" aria-label="Assistir trailer">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.8</span>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="card-title">Homem-Aranha: Através do Aranhaverso</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span class="meta-dot"></span>
+                                <span>Animação</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AVALIAÇÕES DA COMUNIDADE ===== -->
+        <section class="section reviews-section" id="avaliacoes">
+            <div class="container">
+                <div class="section-header" data-animate>
+                    <h2 class="section-title">Avaliações da Comunidade</h2>
+                    <a href="#" class="see-all">Ver Todas <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card" data-animate style="--index: 0;">
+                        <div class="review-movie">
+                            <img src="assets/dune2.jpg" alt="Duna: Parte Dois" loading="lazy">
+                            <div class="review-movie-overlay">
+                                <span class="review-movie-title">Duna: Parte Dois</span>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-user">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Avatar de Lucas Mendes" class="review-avatar" loading="lazy">
+                                <div class="review-user-info">
+                                    <span class="review-username">Lucas Mendes</span>
+                                    <span class="review-date">2 dias atrás</span>
+                                </div>
+                            </div>
+                            <div class="star-rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-text">Denis Villeneuve entrega uma obra-prima épica. A fotografia é deslumbrante, a trilha sonora de Hans Zimmer é visceral, e Timothée Chalamet está no auge da sua carreira.</p>
+                            <div class="review-likes">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>234 curtidas</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card" data-animate style="--index: 1;">
+                        <div class="review-movie">
+                            <img src="assets/oppenheimer.jpg" alt="Oppenheimer" loading="lazy">
+                            <div class="review-movie-overlay">
+                                <span class="review-movie-title">Oppenheimer</span>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-user">
+                                <img src="https://i.pravatar.cc/150?img=5" alt="Avatar de Mariana Costa" class="review-avatar" loading="lazy">
+                                <div class="review-user-info">
+                                    <span class="review-username">Mariana Costa</span>
+                                    <span class="review-date">5 dias atrás</span>
+                                </div>
+                            </div>
+                            <div class="star-rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-text">Christopher Nolan criou algo verdadeiramente extraordinário. A montagem, as performances, a tensão constante — tudo funciona em perfeita harmonia.</p>
+                            <div class="review-likes">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>189 curtidas</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card" data-animate style="--index: 2;">
+                        <div class="review-movie">
+                            <img src="assets/poor-things.jpg" alt="Pobres Criaturas" loading="lazy">
+                            <div class="review-movie-overlay">
+                                <span class="review-movie-title">Pobres Criaturas</span>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-user">
+                                <img src="https://i.pravatar.cc/150?img=32" alt="Avatar de Pedro Almeida" class="review-avatar" loading="lazy">
+                                <div class="review-user-info">
+                                    <span class="review-username">Pedro Almeida</span>
+                                    <span class="review-date">1 semana atrás</span>
+                                </div>
+                            </div>
+                            <div class="star-rating" aria-label="Avaliação: 4 de 5 estrelas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                            <p class="review-text">Yorgos Lanthimos no seu melhor. Emma Stone está irreconhecível e entrega uma performance que vai definir sua carreira.</p>
+                            <div class="review-likes">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>156 curtidas</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card" data-animate style="--index: 3;">
+                        <div class="review-movie">
+                            <img src="assets/spider-verse.jpg" alt="Homem-Aranha: Através do Aranhaverso" loading="lazy">
+                            <div class="review-movie-overlay">
+                                <span class="review-movie-title">Homem-Aranha: Através do Aranhaverso</span>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-user">
+                                <img src="https://i.pravatar.cc/150?img=47" alt="Avatar de Ana Beatriz" class="review-avatar" loading="lazy">
+                                <div class="review-user-info">
+                                    <span class="review-username">Ana Beatriz</span>
+                                    <span class="review-date">3 dias atrás</span>
+                                </div>
+                            </div>
+                            <div class="star-rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-text">Simplesmente a melhor animação que já vi. Cada frame é uma obra de arte. A história é emocionante e a inovação visual é de outro nível.</p>
+                            <div class="review-likes">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>312 curtidas</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EM BREVE (Coming Soon) ===== -->
+        <section class="section coming-soon-section" id="em-breve">
+            <div class="container">
+                <div class="section-header" data-animate>
+                    <h2 class="section-title">Em Breve nos Cinemas</h2>
+                    <a href="#" class="see-all">Calendário Completo <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="coming-soon-grid">
+                    <article class="coming-soon-card" data-animate style="--index: 0;">
+                        <div class="cs-banner">
+                            <img src="assets/dune2.jpg" alt="Duna: Parte Três" loading="lazy">
+                            <div class="cs-banner-overlay"></div>
+                            <span class="cs-date-badge"><i class="fa-regular fa-calendar"></i> 20 de Dez, 2026</span>
+                        </div>
+                        <div class="cs-content">
+                            <h3>Duna: Parte Três</h3>
+                            <div class="cs-meta">
+                                <span><i class="fa-solid fa-clapperboard"></i> Denis Villeneuve</span>
+                                <span><i class="fa-regular fa-clock"></i> 2h 45min</span>
+                            </div>
+                            <p class="cs-synopsis">A conclusão épica da saga de Paul Atreides. A batalha final pelo controle de Arrakis e do precioso Spice decide o destino do universo.</p>
+                            <div class="cs-genres">
+                                <span class="genre-tag">Ficção Científica</span>
+                                <span class="genre-tag">Aventura</span>
+                                <span class="genre-tag">Ação</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coming-soon-card" data-animate style="--index: 1;">
+                        <div class="cs-banner">
+                            <img src="assets/hero-bg.jpg" alt="Avatar: Fogo e Cinza" loading="lazy">
+                            <div class="cs-banner-overlay"></div>
+                            <span class="cs-date-badge"><i class="fa-regular fa-calendar"></i> 17 de Dez, 2026</span>
+                        </div>
+                        <div class="cs-content">
+                            <h3>Avatar: Fogo e Cinza</h3>
+                            <div class="cs-meta">
+                                <span><i class="fa-solid fa-clapperboard"></i> James Cameron</span>
+                                <span><i class="fa-regular fa-clock"></i> 3h 10min</span>
+                            </div>
+                            <p class="cs-synopsis">A próxima jornada de Jake Sully e Neytiri os leva ao território do povo Na'vi do Fogo, desvendando novos segredos de Pandora.</p>
+                            <div class="cs-genres">
+                                <span class="genre-tag">Ficção Científica</span>
+                                <span class="genre-tag">Aventura</span>
+                                <span class="genre-tag">Ação</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coming-soon-card" data-animate style="--index: 2;">
+                        <div class="cs-banner">
+                            <img src="assets/convent.jpg" alt="O Convento" loading="lazy">
+                            <div class="cs-banner-overlay"></div>
+                            <span class="cs-date-badge"><i class="fa-regular fa-calendar"></i> 14 de Mar, 2025</span>
+                        </div>
+                        <div class="cs-content">
+                            <h3>O Convento</h3>
+                            <div class="cs-meta">
+                                <span><i class="fa-solid fa-clapperboard"></i> Christopher Nolan</span>
+                                <span><i class="fa-regular fa-clock"></i> 2h 20min</span>
+                            </div>
+                            <p class="cs-synopsis">Um thriller psicológico ambientado em um mosteiro isolado onde eventos sobrenaturais desafiam a realidade. Uma história de fé e mistério.</p>
+                            <div class="cs-genres">
+                                <span class="genre-tag">Suspense</span>
+                                <span class="genre-tag">Drama</span>
+                                <span class="genre-tag">Mistério</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="coming-soon-card" data-animate style="--index: 3;">
+                        <div class="cs-banner">
+                            <img src="assets/mickey17.jpg" alt="Mickey 17" loading="lazy">
+                            <div class="cs-banner-overlay"></div>
+                            <span class="cs-date-badge"><i class="fa-regular fa-calendar"></i> 31 de Jan, 2025</span>
+                        </div>
+                        <div class="cs-content">
+                            <h3>Mickey 17</h3>
+                            <div class="cs-meta">
+                                <span><i class="fa-solid fa-clapperboard"></i> Bong Joon-ho</span>
+                                <span><i class="fa-regular fa-clock"></i> 2h 15min</span>
+                            </div>
+                            <p class="cs-synopsis">Mickey 17 é um trabalhador descartável enviado para colonizar um mundo gelado, onde cada morte significa um novo clone.</p>
+                            <div class="cs-genres">
+                                <span class="genre-tag">Ficção Científica</span>
+                                <span class="genre-tag">Comédia</span>
+                                <span class="genre-tag">Aventura</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== POPULARES (Carousel) ===== -->
+        <section class="section popular-section" id="populares">
+            <div class="container">
+                <div class="section-header" data-animate>
+                    <h2 class="section-title"><i class="fa-solid fa-arrow-trend-up"></i> Populares</h2>
+                    <a href="#" class="see-all">Ver Todos <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="carousel-wrapper" data-animate>
+                    <button class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="carousel-track" id="carousel-track">
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/wicked.jpg" alt="Pôster do filme Wicked" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="trending-badge"><i class="fa-solid fa-fire"></i> Em Alta</span>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.3</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Wicked</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Musical</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/gladiator2.jpg" alt="Pôster do filme Gladiador II" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="trending-badge"><i class="fa-solid fa-fire"></i> Em Alta</span>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.0</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Gladiador II</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Ação</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/substance.jpg" alt="Pôster do filme A Substância" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.2</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">A Substância</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Terror</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/beetlejuice.jpg" alt="Pôster do filme Beetlejuice" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 3.7</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Beetlejuice Beetlejuice</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Comédia</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/98054d316e9942a207160b01dea7d047fe22ee3753b0406172dd6039a2d3c9f4.jpg" alt="Pôster do filme Alien: Romulus" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 3.9</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Alien: Romulus</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Terror</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/deadpool-wolv.jpg" alt="Pôster do filme Deadpool e Wolverine" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="trending-badge"><i class="fa-solid fa-fire"></i> Em Alta</span>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 4.1</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Deadpool & Wolverine</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Ação</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/despicable.jpg" alt="Pôster do filme Meu Malvado Favorito 4" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 3.6</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Meu Malvado Favorito 4</h3>
+                                <div class="card-meta"><span>2024</span><span class="meta-dot"></span><span>Animação</span></div>
+                            </div>
+                        </article>
+
+                        <article class="carousel-card">
+                            <div class="card-poster">
+                                <img src="assets/napoleon.jpg" alt="Pôster do filme Napoleon" loading="lazy">
+                                <div class="card-overlay">
+                                    <button class="play-btn" aria-label="Assistir trailer"><i class="fa-solid fa-play"></i></button>
+                                </div>
+                                <span class="rating-badge"><i class="fa-solid fa-star"></i> 3.8</span>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Napoleon</h3>
+                                <div class="card-meta"><span>2023</span><span class="meta-dot"></span><span>Ação</span></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <button class="carousel-arrow carousel-next" id="carousel-next" aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DESTAQUE DO MÊS ===== -->
+        <section class="section featured-section" id="destaque">
+            <div class="featured-bg"></div>
+            <div class="container">
+                <div class="featured-grid">
+                    <div class="featured-poster-wrapper" data-animate>
+                        <span class="featured-badge">DESTAQUE DO MÊS</span>
+                        <img src="assets/dune2.jpg" alt="Pôster de Duna: Parte Dois" class="featured-poster-img" loading="lazy">
+                    </div>
+                    <div class="featured-content" data-animate>
+                        <p class="featured-suptitle">FILME EM DESTAQUE</p>
+                        <h2 class="featured-title">Duna: Parte Dois</h2>
+                        <div class="featured-meta">
+                            <span><i class="fa-solid fa-star"></i> 4.5/5</span>
+                            <span><i class="fa-regular fa-calendar"></i> 2024</span>
+                            <span><i class="fa-regular fa-clock"></i> 2h 46min</span>
+                            <span><i class="fa-solid fa-film"></i> Ficção Científica</span>
+                        </div>
+                        <p class="featured-synopsis">Paul Atreides se une a Chani e aos Fremen enquanto busca vingança contra os conspiradores que destruíram sua família. Enfrentando uma escolha entre o amor de sua vida e o destino do universo, ele deve evitar um futuro terrível que só ele pode prever.</p>
+                        <p class="featured-cast">Direção: Denis Villeneuve | Elenco: Timothée Chalamet, Zendaya, Rebecca Ferguson</p>
+                        <div class="featured-actions">
+                            <a href="#" class="btn-primary"><i class="fa-solid fa-play"></i> Assistir Trailer</a>
+                            <a href="#" class="btn-secondary"><i class="fa-regular fa-bookmark"></i> Adicionar à Lista</a>
+                            <button class="btn-icon" aria-label="Favoritar"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CITAÇÃO INSPIRADORA ===== -->
+        <section class="quote-section" id="quote">
+            <div class="quote-glow"></div>
+            <div class="container">
+                <div class="quote-content" data-animate>
+                    <i class="fa-solid fa-quote-left quote-mark"></i>
+                    <blockquote>
+                        <p class="quote-text">O cinema é a arte mais próxima da vida como ela é sonhada.</p>
+                        <cite class="quote-author">— Federico Fellini</cite>
+                    </blockquote>
+                    <div class="quote-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXPLORAR POR GÊNERO ===== -->
+        <section class="section genres-section" id="generos">
+            <div class="container">
+                <div class="section-header" data-animate>
+                    <div>
+                        <h2 class="section-title">Explorar por Gênero</h2>
+                        <p class="section-subtitle">Encontre filmes do seu gênero favorito</p>
+                    </div>
+                </div>
+
+                <div class="genres-grid">
+                    <a href="#" class="genre-card" data-animate style="--index: 0;">
+                        <img src="assets/dune2.jpg" alt="Gênero Ação" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-burst genre-icon"></i>
+                            <span class="genre-name">Ação</span>
+                            <span class="genre-count">2.340 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 1;">
+                        <img src="assets/hero-bg.jpg" alt="Gênero Aventura" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-compass genre-icon"></i>
+                            <span class="genre-name">Aventura</span>
+                            <span class="genre-count">1.876 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 2;">
+                        <img src="assets/poor-things.jpg" alt="Gênero Comédia" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-face-laugh-beam genre-icon"></i>
+                            <span class="genre-name">Comédia</span>
+                            <span class="genre-count">3.124 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 3;">
+                        <img src="assets/oppenheimer.jpg" alt="Gênero Drama" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-masks-theater genre-icon"></i>
+                            <span class="genre-name">Drama</span>
+                            <span class="genre-count">4.567 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 4;">
+                        <img src="assets/dune2.jpg" alt="Gênero Ficção Científica" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-rocket genre-icon"></i>
+                            <span class="genre-name">Ficção Científica</span>
+                            <span class="genre-count">1.543 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 5;">
+                        <img src="assets/substance.jpg" alt="Gênero Terror" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-ghost genre-icon"></i>
+                            <span class="genre-name">Terror</span>
+                            <span class="genre-count">1.987 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 6;">
+                        <img src="assets/wicked.jpg" alt="Gênero Romance" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-heart genre-icon"></i>
+                            <span class="genre-name">Romance</span>
+                            <span class="genre-count">2.109 filmes</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="genre-card" data-animate style="--index: 7;">
+                        <img src="assets/boy-heron.jpg" alt="Gênero Animação" loading="lazy">
+                        <div class="genre-overlay"></div>
+                        <div class="genre-content">
+                            <i class="fa-solid fa-wand-magic-sparkles genre-icon"></i>
+                            <span class="genre-name">Animação</span>
+                            <span class="genre-count">1.234 filmes</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NEWSLETTER / CTA ===== -->
+        <section class="section newsletter-section" id="newsletter">
+            <div class="container">
+                <div class="newsletter-card" data-animate>
+                    <div class="newsletter-icon">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3>Não Perca Nenhum Lançamento</h3>
+                    <p>Receba recomendações personalizadas, críticas exclusivas e as novidades do mundo do cinema diretamente no seu e-mail.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required>
+                            <button type="submit">Inscrever</button>
+                        </div>
+                    </form>
+                    <p class="newsletter-privacy">Ao se inscrever, você concorda com nossa Política de Privacidade.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo">
+                        <i class="fa-solid fa-film"></i>
+                        CineFolio
+                    </a>
+                    <p class="footer-tagline">Seu catálogo pessoal de cinema.</p>
+                    <p class="footer-copyright">© 2025 CineFolio. Todos os direitos reservados.</p>
+                </div>
+
+                <nav class="footer-nav">
+                    <h4 class="footer-heading">NAVEGAÇÃO</h4>
+                    <ul>
+                        <li><a href="#em-cartaz">Em Cartaz</a></li>
+                        <li><a href="#em-breve">Em Breve</a></li>
+                        <li><a href="#populares">Populares</a></li>
+                        <li><a href="#avaliacoes">Avaliações</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-nav">
+                    <h4 class="footer-heading">GÊNEROS</h4>
+                    <ul>
+                        <li><a href="#">Ação</a></li>
+                        <li><a href="#">Aventura</a></li>
+                        <li><a href="#">Comédia</a></li>
+                        <li><a href="#">Drama</a></li>
+                        <li><a href="#">Ficção Científica</a></li>
+                        <li><a href="#">Terror</a></li>
+                        <li><a href="#">Romance</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-social">
+                    <h4 class="footer-heading">REDES</h4>
+                    <ul class="social-links">
+                        <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+                        <li><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+                        <li><a href="#" aria-label="Letterboxd"><i class="fa-solid fa-clapperboard"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Desenvolvido com HTML5 e CSS3</span>
+                <span><a href="#">Termos de Uso</a> | <a href="#">Política de Privacidade</a></span>
+                <a href="#hero" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Voltar ao topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
